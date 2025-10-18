@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent LinkedIn by Xanz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+
+<div class="container">
+    <!-- Tombol Panduan -->
+    <div class="header">
+        <h1 id="title">Rent LinkedIn by Xanz</h1>
+        <div class="lang-switch">
+            <button id="langToggle" class="btn">Switch to English</button>
+        </div>
+        <button id="guideBtn" class="btn btn-guide">Panduan Penggunaan</button> <!-- Tambahkan tombol panduan -->
+    </div>
+
+    <!-- Modal Panduan -->
+    <div id="guideModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="guideModalTitle">Panduan Penggunaan</h2>
+            <ol id="guideList">
+                <li id="guide-step-1">Scroll kebawah dan klik Sewa Akun</li>
+                <li id="guide-step-2">Isi form sewa akun dengan benar</li>
+                <li id="guide-step-3">Klik tombol kirim akun, anda akan berpindah tab atau langsung otomatis berpindah ke whatsapp (jangan tutup browser)</li>
+                <li id="guide-step-4">tunggu balasan dari admin bule, beliau akan meminta kode, dan kirimkan kode verifikasi.</li>
+                <li id="guide-step-5">setelah di konfirmasi, screenchot chat dan kembali ke website</li>
+                <li id="guide-step-6">scroll ke paling bawah dan isi form lapor verifikasi sewa</li>
+                <li id="guide-step-7">anda akan kembali berpindah tab atau langsung berpindah ke aplikasi whatsapp</li>
+                <li id="guide-step-8">kirim bukti screenshot chat dengan admin bule, email akun, serta reff (jika ada)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="announcement">
+        <h2 id="announcement-title">OFFICIAL ANNOUNCEMENT – PLEASE READ CAREFULLY</h2>
+        <p id="announcement-desc">We are opening a LinkedIn account rental service specifically for product/service marketing needs in the United States & Europe.</p>
+    </div>
+
+    <div class="section">
+        <h2 id="schedule-title">📅 Account Collection Schedule:</h2>
+        <ul id="schedule-list">
+            <li id="schedule-item-1"><strong>Thursday - Tuesday:</strong> <span>8:00 PM – 12:00 AM WIB (according to admin confirmation)</span></li>
+            <li id="schedule-item-2"><strong>Sunday:</strong> <span>Operational holiday</span></li>
+            <li id="schedule-item-3"><strong>Wednesday:</strong> <span>Payment release day (Latest Thursday Morning/Afternoon)</span></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 id="terms-title">📌 Requirements & Terms:</h2>
+        <ol id="terms-list">
+            <!-- Item 1: Akun minimal 1 tahun +20 koneksi -->
+            <li id="term-1">
+                <span id="term-1-text">LinkedIn account must be at least 1 year old (new accounts are not accepted). </span>
+                <span id="term-1-highlight" class="highlight">+20 Connections.</span>
+            </li>
+            <!-- Item 2 -->
+            <li id="term-2">Logging in is prohibited during the rental period!</li>
+            <!-- Item 3 -->
+            <li id="term-3">Honorarium: <span class="highlight">$10/week</span>, transferred every Monday (latest by Thursday afternoon).</li>
+            <!-- Item 4 -->
+            <li id="term-4">If the account gets restricted and you successfully recover it, you are entitled to a bonus of <span class="highlight">$5</span> on the following payment (1x only).</li>
+            <!-- Item 5 -->
+            <li id="term-5">No coercion – the decision to rent is entirely yours.</li>
+            <!-- Item 6: Security dengan sub-item -->
+            <li id="term-6">
+                <span id="term-6-text">Security:</span>
+                <ul id="term-6-sublist">
+                    <li id="term-6a"><span id="term-6a-text">Remove profile picture & personal information.</span></li>
+                </ul>
+            </li>
+            <!-- Item 7 -->
+            <li id="term-7">Payment: Bank transfer or e-wallet (Dana/OVO/ShopeePay, etc.). There will be an adjustment for the USD to IDR exchange rate.</li>
+        </ol>
+        <p class="warning" id="important-notice"><strong>⚠️ IMPORTANT!</strong> Do not share email & password in groups! Admin will contact you privately.</p>
+        <p id="thanks">Thank you for your trust and support! 🙏</p>
+    </div>
+
+    <div class="section">
+        <div class="actions">
+            <button id="rentBtn" class="btn">Rent Account</button>
+            <a href="https://wa.me/6282185087005" target="_blank" class="btn btn-whatsapp">Contact Admin (6282185087005)</a>
+        </div>
+    </div>
+
+    <!-- Form Sewa -->
+    <div id="rentFormContainer" class="form-container">
+        <h2 id="form-title">Rent a LinkedIn Account</h2>
+        <p id="form-desc">Please fill in your LinkedIn account details to rent.</p>
+        <form id="rentForm">
+            <div class="form-group">
+                <label for="email" id="label-email">Email :</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password" id="label-password">Password :</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="connection" id="label-connection">Connection (number of connections):</label>
+                <input type="number" id="connection" name="connection" min="20" required>
+            </div>
+            <div class="form-group">
+                <label for="age" id="label-age">Age (account age in years):</label>
+                <input type="number" id="age" name="age" min="1" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="code" id="label-code">Code :</label>
+                <input type="text" id="code" name="code" value="7005" readonly>
+            </div>
+             <div class="form-group">
+                <label for="status" id="label-status">Account Type (new or unrestricted):</label>
+                <select id="status" name="status" required>
+                    <option value="">-- Select Type --</option>
+                    <option value="unrestricted">Unrestricted Account</option>
+                    <option value="new">New Account</option>
+                </select>
+            </div>
+            <button type="submit" class="btn" id="submit-btn">Send Account</button>
+        </form>
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- Form Laporan Verifikasi -->
+    <div id="reportFormContainer" class="form-container">
+        <h2 id="report-title">Verification Report Form</h2>
+        <p id="report-desc">Please upload the WhatsApp chat proof and additional information.</p>
+        <form id="reportForm">
+            <div class="form-group">
+                <label for="ssChat" id="label-ssChat">Upload Chat Screenshot :</label>
+                <input type="file" id="ssChat" name="ssChat" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="emailLapor" id="label-emailLapor">Email (from previous form):</label>
+                <input type="email" id="emailLapor" name="emailLapor" required>
+            </div>
+             <div class="form-group">
+                <label for="reff" id="label-reff">Referral Email (if any):</label>
+                <input type="email" id="reff" name="reff">
+            </div>
+            <button type="submit" class="btn" id="submit-report-btn">Send Report to WhatsApp</button>
+        </form>
+        <div id="reportNotification" class="notification"></div>
+    </div>
+
+    <div class="footer">
+        <p id="footer-text">&copy; 2024 Rent LinkedIn by Xanz. All rights reserved.</p>
+        <div class="group-links"> <!-- Tambahkan div baru untuk grup -->
+            <a href="https://chat.whatsapp.com/G1DFgeTdT1aJECdt0r8ceA" target="_blank" class="btn btn-whatsapp">Grup Bantuan Restricted</a>
+            <a href="https://chat.whatsapp.com/EP9FbSi4Sqj8Y7RP3ql6or" target="_blank" class="btn btn-whatsapp">Grup Utama</a>
+            <a href="https://chat.whatsapp.com/BX7xSGk5dAqIQShBncKHSR" target="_blank" class="btn btn-whatsapp">Grup GB Koneksi</a>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
